@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Harbor — Spot the Difference</title>
+<link rel="icon" href="data:,🏮">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hud">
+  <div id="titleBlock">
+    <h1>🏮 Lantern Harbor</h1>
+    <div id="levelName">Level 1</div>
+  </div>
+  <div id="stats">
+    <span id="counter" class="pill big">Found 0 / 7 · 7 to go</span>
+    <span id="timer" class="pill">⏱ 3:00</span>
+    <span id="score" class="pill">Score 0</span>
+    <span id="mistakes" class="pill">Mistakes 0</span>
+  </div>
+  <div id="controls">
+    <button id="hintBtn" type="button">💡 Hint (3)</button>
+    <button id="restartBtn" type="button">↻ Restart</button>
+  </div>
+</header>
+<div id="subbar">
+  <span id="tagline"></span>
+  <span id="dots" aria-label="differences found"></span>
+  <span id="message" role="status"></span>
+</div>
+<main id="stage">
+  <figure class="panelWrap">
+    <canvas id="left" width="600" height="560"></canvas>
+    <figcaption>ORIGINAL</figcaption>
+  </figure>
+  <figure class="panelWrap">
+    <canvas id="right" width="600" height="560"></canvas>
+    <figcaption>CHANGED</figcaption>
+  </figure>
+  <div id="overlay" class="hidden">
+    <div id="overlayCard">
+      <h2 id="overlayTitle"></h2>
+      <p id="overlayText"></p>
+      <button id="overlayBtn" type="button">Next</button>
+    </div>
+  </div>
+</main>
+<footer>
+  Click a difference on either picture to ring it in green · H = hint · R = restart · 1–3 = level ·
+  wrong clicks cost 5 seconds · three scenes, 7 → 9 → 10 differences
+</footer>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
